@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Борода — барбершоп в Казани</title>
+<meta name="description" content="Барбершоп «Борода» в Казани: стрижки, уход за бородой, запись онлайн.">
+<meta name="theme-color" content="#1c1a18">
+<style>
+:root {
+  --bg: #1c1a18;
+  --surface: #262321;
+  --line: #3a3531;
+  --text: #ece7de;
+  --muted: #a69e92;
+  --red: #a8362a;
+  --red-hover: #bd4234;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 17px/1.55 var(--sans);
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+a { color: inherit; }
+img { max-width: 100%; }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+
+.wrap { width: 100%; max-width: 960px; margin: 0 auto; padding: 0 20px; }
+section { padding: 64px 0; border-top: 1px solid var(--line); }
+h1, h2, h3 { font-family: var(--serif); font-weight: 700; line-height: 1.1; }
+h2 { font-size: clamp(30px, 6vw, 44px); margin-bottom: 32px; }
+
+/* Кнопки */
+.btn {
+  display: inline-block;
+  background: var(--red);
+  color: #fff;
+  border: 0;
+  border-radius: 4px;
+  padding: 16px 28px;
+  font: 600 17px/1 var(--sans);
+  text-decoration: none;
+  cursor: pointer;
+  min-height: 52px;
+  transition: background .15s;
+}
+.btn:hover { background: var(--red-hover); }
+.btn-sm { padding: 12px 18px; min-height: 44px; font-size: 15px; }
+
+/* Шапка */
+header {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  padding-top: env(safe-area-inset-top, 0);
+}
+header .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.logo { font: 700 24px/1 var(--serif); text-decoration: none; }
+nav { display: flex; gap: 24px; align-items: center; }
+nav a:not(.btn) { text-decoration: none; color: var(--muted); font-size: 15px; display: none; }
+nav a:not(.btn):hover { color: var(--text); }
+
+/* Первый экран */
+.hero { border-top: 0; padding: 72px 0 80px; }
+.hero h1 { font-size: clamp(64px, 20vw, 148px); letter-spacing: -0.02em; margin-bottom: 20px; }
+.hero p { font-size: clamp(18px, 4.6vw, 22px); color: var(--muted); max-width: 30em; margin-bottom: 36px; }
+.hero .meta { font-size: 15px; margin: 22px 0 0; color: var(--muted); }
+
+/* Услуги */
+.price-list { list-style: none; }
+.price-list li {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+  padding: 22px 0; border-bottom: 1px solid var(--line);
+}
+.price-list li:first-child { border-top: 1px solid var(--line); }
+.price-list h3 { font-size: 24px; margin-bottom: 6px; }
+.price-list p { color: var(--muted); font-size: 16px; max-width: 28em; }
+.price { font: 700 26px/1 var(--serif); white-space: nowrap; }
+
+/* Мастера */
+.masters { display: grid; gap: 40px; grid-template-columns: 1fr; }
+.photo {
+  aspect-ratio: 4 / 5;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  display: grid; place-items: center;
+  font: 700 72px/1 var(--serif);
+  color: var(--line);
+  margin-bottom: 16px;
+}
+.masters h3 { font-size: 26px; margin-bottom: 4px; }
+.masters .role { color: var(--muted); }
+
+/* Форма */
+form { display: grid; gap: 20px; max-width: 520px; }
+label { display: grid; gap: 8px; font-size: 15px; color: var(--muted); }
+input, select {
+  width: 100%;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 14px;
+  min-height: 52px;
+  font: 17px var(--sans); /* 16px+ — iOS не приближает страницу при фокусе */
+  color-scheme: dark;
+}
+input:focus, select:focus { border-color: var(--text); outline: none; }
+input[aria-invalid="true"] { border-color: var(--red-hover); }
+.row { display: grid; gap: 20px; grid-template-columns: 1fr; }
+.hint { font-size: 14px; color: var(--red-hover); min-height: 1.2em; }
+.status {
+  display: none; padding: 20px; border: 1px solid var(--line); background: var(--surface);
+  max-width: 520px;
+}
+.status.show { display: block; }
+.status strong { font: 700 22px/1.2 var(--serif); display: block; margin-bottom: 6px; }
+
+/* Контакты */
+.contacts { display: grid; gap: 32px; grid-template-columns: 1fr; }
+.contacts dl { display: grid; gap: 20px; }
+.contacts dt { color: var(--muted); font-size: 15px; margin-bottom: 2px; }
+.contacts dd { font-size: 19px; }
+.map { border: 1px solid var(--line); background: var(--surface); aspect-ratio: 4 / 3; }
+.map iframe { width: 100%; height: 100%; border: 0; display: block; }
+.map-link { display: inline-block; margin-top: 12px; color: var(--muted); font-size: 15px; }
+
+footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
+
+@media (min-width: 720px) {
+  body { font-size: 18px; }
+  section { padding: 96px 0; }
+  nav a:not(.btn) { display: inline; }
+  .masters { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .row { grid-template-columns: 1fr 1fr; }
+  .contacts { grid-template-columns: 1fr 1.3fr; align-items: start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">Борода</a>
+    <nav aria-label="Разделы">
+      <a href="#services">Услуги</a>
+      <a href="#masters">Мастера</a>
+      <a href="#contacts">Контакты</a>
+      <a class="btn btn-sm" href="#booking">Записаться</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <h1>Борода</h1>
+      <p>Барбершоп в центре Казани. Стрижки и уход за бородой без спешки и лишних разговоров.</p>
+      <a class="btn" href="#booking">Записаться</a>
+      <p class="meta">Ежедневно с 10:00 до 21:00</p>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <h2>Услуги и цены</h2>
+      <ul class="price-list">
+        <li>
+          <div>
+            <h3>Стрижка</h3>
+            <p>Машинка и ножницы, мытьё головы, укладка.</p>
+          </div>
+          <span class="price">1500 ₽</span>
+        </li>
+        <li>
+          <div>
+            <h3>Борода</h3>
+            <p>Моделирование, чёткий контур, горячее полотенце.</p>
+          </div>
+          <span class="price">900 ₽</span>
+        </li>
+        <li>
+          <div>
+            <h3>Комплекс</h3>
+            <p>Стрижка и борода за один визит, дешевле, чем по отдельности.</p>
+          </div>
+          <span class="price">2200 ₽</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="masters">
+    <div class="wrap">
+      <h2>Мастера</h2>
+      <div class="masters">
+        <article>
+          <div class="photo" role="img" aria-label="Фото мастера Артёма (заглушка)">А</div>
+          <h3>Артём</h3>
+          <p class="role">Старший барбер. Классические и короткие стрижки, укладка.</p>
+        </article>
+        <article>
+          <div class="photo" role="img" aria-label="Фото мастера Ильдара (заглушка)">И</div>
+          <h3>Ильдар</h3>
+          <p class="role">Барбер. Борода, контуры, комплексный уход.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="booking">
+    <div class="wrap">
+      <h2>Запись</h2>
+      <form id="form" novalidate>
+        <label>Имя
+          <input type="text" name="name" autocomplete="given-name" required>
+          <span class="hint" data-for="name"></span>
+        </label>
+        <label>Телефон
+          <input type="tel" name="phone" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required>
+          <span class="hint" data-for="phone"></span>
+        </label>
+        <label>Услуга
+          <select name="service" required>
+            <option value="Стрижка — 1500 ₽">Стрижка — 1500 ₽</option>
+            <option value="Борода — 900 ₽">Борода — 900 ₽</option>
+            <option value="Комплекс — 2200 ₽">Комплекс — 2200 ₽</option>
+          </select>
+        </label>
+        <div class="row">
+          <label>Дата
+            <input type="date" name="date" required>
+            <span class="hint" data-for="date"></span>
+          </label>
+          <label>Время
+            <select name="time" required></select>
+          </label>
+        </div>
+        <button class="btn" type="submit">Записаться</button>
+      </form>
+      <div class="status" id="status" role="status" tabindex="-1">
+        <strong>Заявка принята</strong>
+        <span id="status-text"></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacts">
+    <div class="wrap">
+      <h2>Как нас найти</h2>
+      <div class="contacts">
+        <dl>
+          <div>
+            <dt>Адрес</dt>
+            <dd>Казань, ул. Баумана, 25</dd>
+          </div>
+          <div>
+            <dt>Часы работы</dt>
+            <dd>Ежедневно, 10:00–21:00</dd>
+          </div>
+          <div>
+            <dt>Телефон</dt>
+            <dd><a href="tel:+78430000000">+7 (843) 000-00-00</a></dd>
+          </div>
+        </dl>
+        <div>
+          <div class="map">
+            <iframe title="Карта: барбершоп «Борода», Казань"
+              src="https://yandex.ru/map-widget/v1/?ll=49.1090%2C55.7898&z=16&pt=49.1090%2C55.7898%2Cpm2rdm"
+              loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+          <a class="map-link" href="https://yandex.ru/maps/?pt=49.1090,55.7898&z=16&l=map" target="_blank" rel="noopener">Открыть в Яндекс Картах</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">© <span id="year">2026</span> Барбершоп «Борода», Казань</div>
+</footer>
+
+<script>
+(function () {
+  // Если есть адрес для приёма заявок (например, Formspree или свой сервер), впишите его сюда.
+  // Пока поле пустое, форма только показывает подтверждение и никуда не отправляет данные.
+  var ENDPOINT = '';
+
+  var form = document.getElementById('form');
+  var status = document.getElementById('status');
+  var statusText = document.getElementById('status-text');
+  var timeSel = form.elements.time;
+  var dateInp = form.elements.date;
+  var phone = form.elements.phone;
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Слоты каждые 30 минут с 10:00 до 20:30
+  for (var h = 10; h < 21; h++) {
+    ['00', '30'].forEach(function (m) {
+      var t = (h < 10 ? '0' : '') + h + ':' + m;
+      var o = document.createElement('option');
+      o.value = o.textContent = t;
+      timeSel.appendChild(o);
+    });
+  }
+
+  // Минимальная дата — сегодня (по местному времени)
+  var d = new Date();
+  var iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  dateInp.min = iso;
+  dateInp.value = iso;
+
+  // Маска телефона +7 (999) 999-99-99
+  phone.addEventListener('input', function () {
+    var v = phone.value.replace(/\D/g, '');
+    if (v[0] === '8') v = '7' + v.slice(1);
+    if (v && v[0] !== '7') v = '7' + v;
+    v = v.slice(0, 11);
+    var out = v ? '+7' : '';
+    if (v.length > 1) out += ' (' + v.slice(1, 4);
+    if (v.length >= 5) out += ') ' + v.slice(4, 7);
+    if (v.length >= 8) out += '-' + v.slice(7, 9);
+    if (v.length >= 10) out += '-' + v.slice(9, 11);
+    phone.value = out;
+  });
+
+  function setError(name, msg) {
+    var field = form.elements[name];
+    var hint = form.querySelector('[data-for="' + name + '"]');
+    field.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    if (hint) hint.textContent = msg || '';
+    return !msg;
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var ok = true;
+    ok = setError('name', form.elements.name.value.trim() ? '' : 'Введите имя') && ok;
+    ok = setError('phone', phone.value.replace(/\D/g, '').length === 11 ? '' : 'Введите номер полностью') && ok;
+    ok = setError('date', dateInp.value && dateInp.value >= iso ? '' : 'Выберите дату не раньше сегодняшней') && ok;
+    if (!ok) {
+      var bad = form.querySelector('[aria-invalid="true"]');
+      if (bad) bad.focus();
+      return;
+    }
+
+    var data = {
+      name: form.elements.name.value.trim(),
+      phone: phone.value,
+      service: form.elements.service.value,
+      date: dateInp.value,
+      time: timeSel.value
+    };
+
+    function done() {
+      var parts = data.date.split('-');
+      statusText.textContent = data.service.split(' — ')[0] + ', ' + parts[2] + '.' + parts[1] + ' в ' + data.time +
+        '. Мы позвоним на ' + data.phone + ', чтобы подтвердить запись.';
+      form.style.display = 'none';
+      status.classList.add('show');
+      status.focus();
+    }
+
+    if (!ENDPOINT) { done(); return; }
+
+    var btn = form.querySelector('button[type="submit"]');
+    btn.disabled = true;
+    fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data)
+    }).then(function (r) {
+      if (!r.ok) throw new Error();
+      done();
+    }).catch(function () {
+      btn.disabled = false;
+      setError('phone', 'Не удалось отправить. Позвоните нам: +7 (843) 000-00-00');
+    });
+  });
+})();
+</script>
+</body>
+</html>
